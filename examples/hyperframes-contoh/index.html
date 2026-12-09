@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0e1116;
+        --panel: #161b23;
+        --ink: #f4f1ea;
+        --muted: #8b93a1;
+        --accent: #ff6b3d;
+        --accent-2: #4fd1c5;
+        --accent-3: #f6c445;
+        --font-display: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        font-family: var(--font-display);
+        color: var(--ink);
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Scene 1 — judul */
+      .kicker {
+        font-family: var(--font-mono);
+        font-size: 30px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 36px;
+      }
+      .headline {
+        font-size: 150px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+      .headline .arrow { color: var(--accent); }
+      .rule {
+        width: 640px;
+        height: 6px;
+        margin-top: 56px;
+        background: var(--accent);
+        transform-origin: left center;
+      }
+
+      /* Scene 2 — tiga alat */
+      .s2-title {
+        font-size: 64px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        margin-bottom: 72px;
+      }
+      .cards { display: flex; gap: 48px; }
+      .card {
+        width: 480px;
+        padding: 52px 48px;
+        background: var(--panel);
+        border-top: 8px solid var(--c);
+        border-radius: 18px;
+      }
+      .card .num {
+        font-family: var(--font-mono);
+        font-size: 28px;
+        color: var(--c);
+        margin-bottom: 24px;
+      }
+      .card h2 {
+        font-size: 60px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        margin-bottom: 18px;
+      }
+      .card p {
+        font-size: 32px;
+        line-height: 1.35;
+        color: var(--muted);
+      }
+
+      /* Scene 3 — penutup */
+      .cmd {
+        font-family: var(--font-mono);
+        font-size: 44px;
+        padding: 28px 48px;
+        background: var(--panel);
+        border-radius: 14px;
+        color: var(--accent-2);
+        margin-bottom: 64px;
+      }
+      .cmd .prompt { color: var(--muted); }
+      .outro {
+        font-size: 120px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+      .outro .hl { color: var(--accent); }
+
+      /* Subtitle */
+      .cap {
+        justify-content: flex-end;
+        padding-bottom: 72px;
+        pointer-events: none;
+        z-index: 10;
+      }
+      .cap .line {
+        font-size: 46px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        padding: 14px 32px;
+        background: rgba(0, 0, 0, 0.72);
+        border-radius: 12px;
+        color: var(--ink);
+      }
+      .cap .w { color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="17.5"
+      data-width="1920"
+      data-height="1080"
+    >
+      <section id="s1" class="clip" data-start="0" data-duration="4" data-track-index="0">
+        <div class="kicker" id="s1-kicker">Contoh HyperFrames</div>
+        <h1 class="headline" id="s1-head">HTML <span class="arrow">→</span> Video</h1>
+        <div class="rule" id="s1-rule"></div>
+      </section>
+
+      <section id="s2" class="clip" data-start="4" data-duration="9" data-track-index="0">
+        <div class="s2-title" id="s2-title">Tiga alat, satu alur kerja</div>
+        <div class="cards">
+          <div class="card" id="c1" style="--c: var(--accent)">
+            <div class="num">01</div>
+            <h2>FFmpeg</h2>
+            <p>Mengolah dan menyandikan audio &amp; video.</p>
+          </div>
+          <div class="card" id="c2" style="--c: var(--accent-2)">
+            <div class="num">02</div>
+            <h2>Whisper</h2>
+            <p>Mengubah ucapan menjadi teks dan subtitle.</p>
+          </div>
+          <div class="card" id="c3" style="--c: var(--accent-3)">
+            <div class="num">03</div>
+            <h2>HyperFrames</h2>
+            <p>Menulis video dengan HTML, CSS &amp; GSAP.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="s3" class="clip" data-start="13" data-duration="4.5" data-track-index="0">
+        <div class="cmd" id="s3-cmd"><span class="prompt">$ </span>hyperframes render</div>
+        <div class="outro" id="s3-outro">Tulis HTML. <span class="hl">Render MP4.</span></div>
+      </section>
+
+      <audio id="narasi" src="assets/narasi.wav" data-start="0" data-duration="17.5" data-volume="1"></audio>
+
+      <!-- SUBTITLE:START — dibuat oleh buat-subtitle.py dari assets/narasi.whisper.json, jangan edit manual -->
+      <div id="cap-1" class="clip cap" data-start="0.00" data-duration="1.98" data-track-index="1"><div class="line"><span class="w" data-ws="0.00" data-we="0.56">Ini</span> <span class="w" data-ws="0.56" data-we="0.98">contoh</span> <span class="w" data-ws="0.98" data-we="1.24">video</span> <span class="w" data-ws="1.24" data-we="1.58">yang</span> <span class="w" data-ws="1.58" data-we="1.98">dibuat</span></div></div>
+      <div id="cap-2" class="clip cap" data-start="1.98" data-duration="1.70" data-track-index="1"><div class="line"><span class="w" data-ws="1.98" data-we="2.38">dengan</span> <span class="w" data-ws="2.38" data-we="3.28">HyperFrames.</span></div></div>
+      <div id="cap-3" class="clip cap" data-start="4.20" data-duration="1.80" data-track-index="1"><div class="line"><span class="w" data-ws="4.20" data-we="4.52">Tiga</span> <span class="w" data-ws="4.52" data-we="4.78">alat</span> <span class="w" data-ws="4.78" data-we="5.24">bekerja</span> <span class="w" data-ws="5.24" data-we="5.68">bersama,</span></div></div>
+      <div id="cap-4" class="clip cap" data-start="6.00" data-duration="2.24" data-track-index="1"><div class="line"><span class="w" data-ws="6.00" data-we="6.68">FFmpeg</span> <span class="w" data-ws="6.68" data-we="7.08">mengolah</span> <span class="w" data-ws="7.08" data-we="7.32">audio</span> <span class="w" data-ws="7.32" data-we="7.52">dan</span> <span class="w" data-ws="7.52" data-we="7.88">video,</span></div></div>
+      <div id="cap-5" class="clip cap" data-start="8.24" data-duration="2.48" data-track-index="1"><div class="line"><span class="w" data-ws="8.24" data-we="8.58">Whisper</span> <span class="w" data-ws="8.58" data-we="9.08">mengubah</span> <span class="w" data-ws="9.08" data-we="9.52">suara</span> <span class="w" data-ws="9.52" data-we="10.00">menjadi</span> <span class="w" data-ws="10.00" data-we="10.48">teks,</span></div></div>
+      <div id="cap-6" class="clip cap" data-start="10.72" data-duration="2.38" data-track-index="1"><div class="line"><span class="w" data-ws="10.72" data-we="10.82">dan</span> <span class="w" data-ws="10.82" data-we="11.74">HyperFrames</span> <span class="w" data-ws="11.74" data-we="12.24">merangkai</span> <span class="w" data-ws="12.24" data-we="12.70">semuanya.</span></div></div>
+      <div id="cap-7" class="clip cap" data-start="13.22" data-duration="1.70" data-track-index="1"><div class="line"><span class="w" data-ws="13.22" data-we="13.64">Cukup</span> <span class="w" data-ws="13.64" data-we="14.08">tulis,</span> <span class="w" data-ws="14.16" data-we="14.52">HTML,</span></div></div>
+      <div id="cap-8" class="clip cap" data-start="14.98" data-duration="1.84" data-track-index="1"><div class="line"><span class="w" data-ws="14.98" data-we="15.16">lalu</span> <span class="w" data-ws="15.16" data-we="15.44">render</span> <span class="w" data-ws="15.44" data-we="16.00">jadi</span> <span class="w" data-ws="16.00" data-we="16.42">MP4.</span></div></div>      <!-- SUBTITLE:END -->
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Scene 1 (0–4s)
+      tl.fromTo("#s1-kicker", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.2);
+      tl.fromTo("#s1-head", { y: 24, scale: 1.04 }, { y: 0, scale: 1, duration: 1.2, ease: "power3.out" }, 0);
+      tl.fromTo("#s1-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 0.9);
+      tl.to("#s1", { opacity: 0, duration: 0.4, ease: "power2.in" }, 3.6);
+
+      // Scene 2 (4–13s) — tiap kartu muncul saat namanya diucapkan narasi
+      tl.fromTo("#s2-title", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 4.1);
+      [["#c1", 5.85], ["#c2", 8.1], ["#c3", 10.7]].forEach(([id, t]) => {
+        tl.fromTo(id, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.7, ease: "back.out(1.6)" }, t);
+      });
+      tl.to("#s2", { opacity: 0, duration: 0.4, ease: "power2.in" }, 12.6);
+
+      // Scene 3 (13–17.5s)
+      tl.fromTo("#s3-cmd", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 13.1);
+      tl.fromTo("#s3-outro", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "power4.out" }, 13.5);
+      tl.to("#s3", { opacity: 0, duration: 0.5, ease: "power2.in" }, 17.0);
+
+      // Subtitle — kata yang sedang diucapkan disorot, berdasarkan waktu per kata dari Whisper
+      document.querySelectorAll(".cap").forEach((cap) => {
+        const t0 = +cap.dataset.start;
+        const t1 = t0 + +cap.dataset.duration;
+        tl.fromTo(cap, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, t0);
+        tl.to(cap, { opacity: 0, duration: 0.15, ease: "power2.in" }, t1 - 0.15);
+        cap.querySelectorAll(".w").forEach((w) => {
+          tl.set(w, { color: "#ff6b3d" }, +w.dataset.ws);
+          tl.set(w, { color: "#f4f1ea" }, +w.dataset.we);
+        });
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
