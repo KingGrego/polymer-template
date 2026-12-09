@@ -1,0 +1,101 @@
+{
+  "$comment": "Hasil audit PHASE 1. Dibuat dari pemeriksaan aktual di container, bukan asumsi. Nilai rahasia tidak pernah dicatat.",
+  "audited_at": "2026-12-09",
+  "environment": {
+    "type": "claude-code-cloud-container",
+    "ephemeral": true,
+    "note": "Container dibuang setelah sesi tidak aktif; instalasi di luar repo hilang kecuali lewat setup script lingkungan 'Media tools (FFmpeg, Whisper, HyperFrames)'."
+  },
+  "os": { "name": "Ubuntu", "version": "24.04.5 LTS", "kernel": "6.18.44", "arch": "x86_64" },
+  "cpu": { "model": "Intel Xeon @ 2.10GHz", "cores": 4, "threads_per_core": 1 },
+  "ram_gb": 15,
+  "gpu": {
+    "available": false,
+    "cuda": false,
+    "note": "Encoder h264_nvenc/hevc_nvenc ada di build FFmpeg tetapi tidak bisa dipakai tanpa GPU NVIDIA. Semua encoding dan Whisper berjalan di CPU."
+  },
+  "storage": { "free_gb": 51, "total_gb": 252 },
+  "runtimes": {
+    "node": "22.23.5",
+    "npm": "10.9.9",
+    "python": "3.13.18",
+    "pip": "24.0"
+  },
+  "tools": {
+    "ffmpeg": {
+      "status": "ok",
+      "version": "6.1.1-3ubuntu5",
+      "path": "/usr/bin/ffmpeg",
+      "video_encoders": ["libx264", "libx265", "libsvtav1", "libvpx-vp9", "prores_ks"],
+      "audio_encoders": ["aac"],
+      "filters_for_qc": ["blackdetect", "freezedetect", "silencedetect", "ebur128", "loudnorm", "astats", "volumedetect", "signalstats"],
+      "filters_for_editing": ["scale", "zscale", "subtitles", "ass", "sidechaincompress"],
+      "libs": ["libass", "libfreetype", "libfontconfig", "libx264", "libx265", "libzimg"]
+    },
+    "ffprobe": { "status": "ok", "version": "6.1.1-3ubuntu5", "path": "/usr/bin/ffprobe" },
+    "whisper": {
+      "status": "ok",
+      "package": "openai-whisper",
+      "version": "20250625",
+      "path": "/usr/local/bin/whisper",
+      "device": "cpu",
+      "cached_models": ["tiny", "small"],
+      "verified": "Transkripsi bahasa Indonesia dengan word timestamps berhasil (model small)."
+    },
+    "hyperframes": {
+      "status": "ok",
+      "version": "0.10.28",
+      "path": "/opt/node22/bin/hyperframes",
+      "render_presets_include_4k": true,
+      "local_models": { "kokoro_tts": "installed", "parakeet_asr": "not installed" },
+      "skills_installed": false,
+      "note": "Skill AI HyperFrames (/hyperframes dll.) belum terpasang. Pemasangan adalah langkah pengguna: npx hyperframes skills update."
+    },
+    "kokoro_onnx": { "status": "ok", "version": "0.6.1", "note": "TTS lokal gratis, tanpa bahasa Indonesia." },
+    "chrome": { "status": "ok", "version": "Chrome for Testing 158.0.8127.88" },
+    "docker": { "status": "installed_not_running", "version": "29.9.3" },
+    "claude_code": { "status": "ok", "version": "2.1.340" },
+    "imagemagick": { "status": "ok", "binary": "convert" },
+    "jq": { "status": "ok" },
+    "git": { "status": "ok" },
+    "sox": { "status": "missing" },
+    "realesrgan": { "status": "missing", "note": "Tidak ada upscaler AI lokal; upscaling hanya lewat filter FFmpeg (scale/zscale, lanczos)." }
+  },
+  "benchmarks": {
+    "encode_4k30_5s_libx264_medium_seconds": 11.7,
+    "encode_4k30_5s_libx265_medium_seconds": 22.4,
+    "note": "CPU-only: ~2.3x real-time untuk H.264 4K, ~4.5x untuk H.265. Render HyperFrames 4K belum diuji."
+  },
+  "credentials": {
+    "$comment": "Hanya status ada/tidak. Nilai tidak dibaca atau dicatat.",
+    "OPENAI_API_KEY": "not_set",
+    "GEMINI_API_KEY": "not_set",
+    "GOOGLE_API_KEY": "not_set",
+    "GOOGLE_APPLICATION_CREDENTIALS": "not_set",
+    "GOOGLE_CLOUD_PROJECT": "not_set",
+    "RUNWAYML_API_SECRET": "not_set",
+    "ELEVENLABS_API_KEY": "not_set",
+    "dotenv_file": "absent"
+  },
+  "network": {
+    "$comment": "HEAD tanpa autentikasi lewat proxy lingkungan. 'blocked' = proxy menolak host; 'reachable' = server merespons.",
+    "api.openai.com": "blocked",
+    "generativelanguage.googleapis.com": "reachable",
+    "aiplatform.googleapis.com": "reachable",
+    "us-central1-aiplatform.googleapis.com": "reachable",
+    "api.dev.runwayml.com": "blocked",
+    "api.elevenlabs.io": "blocked",
+    "openaipublic.azureedge.net": "allowed (model Whisper)",
+    "huggingface.co": "blocked",
+    "cdn.jsdelivr.net": "blocked",
+    "fonts.googleapis.com": "reachable",
+    "docs_sites": "platform.openai.com, ai.google.dev, docs.dev.runwayml.com, elevenlabs.io: blocked untuk curl"
+  },
+  "repository": {
+    "name": "kinggrego/polymer-template",
+    "purpose": "Template aplikasi Solidity IBC (Hardhat + Foundry)",
+    "existing_dirs_overlapping_plan": ["config", "scripts"],
+    "claude_dir_present": false,
+    "claude_md_present": false
+  }
+}
